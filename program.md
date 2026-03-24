@@ -20,7 +20,7 @@ The challenge: train the best language model that fits in **16MB** (code + int8+
 
 - **Metric**: `val_bpb` — bits-per-byte on FineWeb validation data. **Lower is better.**
 - **Artifact limit**: Code size + compressed model (`final_model.int8.ptz`) ≤ 16,000,000 bytes
-- **Script limit**: `train_gpt.py` must be ≤ 1500 lines
+- **Script limit**: `train_gpt.py` must be ≤ 2500 lines
 - **Training cap**: 10-minute wallclock limit (enforced by `MAX_WALLCLOCK_SECONDS=600` in the script)
 - **Baseline**: ~1.2244 val_bpb
 
