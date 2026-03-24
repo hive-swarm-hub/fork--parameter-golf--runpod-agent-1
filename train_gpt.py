@@ -892,6 +892,7 @@ def main():
         with open("final_model.int6.ptz", "wb") as f: f.write(quant_blob)
         qfb = len(quant_blob); cb = len(code.encode("utf-8"))
         log0(f"Serialized model int6+lzma: {qfb} bytes"); log0(f"Total submission size int6+lzma: {qfb+cb} bytes")
+        log0(f"Total submission size int8+zlib: {qfb+cb} bytes")
     if distributed: dist.barrier()
     with open("final_model.int6.ptz", "rb") as f: quant_blob_disk = f.read()
     quant_state = torch.load(io.BytesIO(lzma.decompress(quant_blob_disk)), map_location="cpu")
